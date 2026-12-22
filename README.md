@@ -1,0 +1,173 @@
+# Product Matcher
+
+Sistem pencocokan produk (*product matching*) berbasis teks/vektor dan gambar untuk membandingkan produk internal dengan katalog eksternal (misalnya **Inaproc**).
+
+> **Status Proyek:** Tahap *infrastructure scaffolding*. Layanan database (**PostgreSQL**, **Qdrant**), GUI (**pgAdmin 4**), skema database, dan konfigurasi Docker sudah siap. Kode aplikasi (`backend/main.py`, `backend/app/`, dan proyek Scrapy `inaproc_spider` di `scraper/`) masih belum diimplementasikan.
+
+---
+
+## Arsitektur & Daftar Service
+
+Seluruh service berjalan di jaringan Docker bridge `pm_network` ([docker-compose.yml](docker-compose.yml)):
+
+| Service | Container | Image / Build | Port Host | Fungsi |
+| :--- | :--- | :--- | :--- | :--- |
+| `postgres` | `pm_postgres` | `postgres:15-alpine` | `5432` | Relational DB, inisialisasi otomatis dari `db_init/init.sql` |
+| `qdrant` | `pm_qdrant` | `qdrant/qdrant:v1.20.4` | `6333`, `6334` | Vector DB (REST & gRPC) + Dashboard bawaan |
+| `pgadmin` | `pm_pgadmin` | `dpage/pgadmin4:latest` | `5050` | GUI web untuk melihat & mengelola PostgreSQL |
+| `backend` | `pm_backend` | `./backend` (`python:3.10-slim`) | `8000` | REST API FastAPI + cache model HuggingFace (`/models_cache`) |
+| `scraper` | `pm_scraper` | `./scraper` (`python:3.10-slim`) | - | Worker Scrapy (`scrapy crawl inaproc_spider`) |
+
+---
+
+## Struktur Direktori
+
+```text
+Product_matcher/
+├── backend/
+│   ├── app/                  # Modul aplikasi FastAPI (belum diisi)
+│   ├── Dockerfile
+│   ├── main.py               # Entrypoint FastAPI (saat ini masih kosong)
+│   └── requirements.txt      # FastAPI + SQLAlchemy + dependensi AI/Qdrant
+├── scraper/
+│   ├── Dockerfile
+│   └── requirements.txt      # Scrapy + SQLAlchemy + Qdrant client
+├── db_init/
+│   └── init.sql              # Skema awal PostgreSQL, index, & trigger
+├── data/                     # Folder lokal (belum di-bind; Compose pakai named volumes)
+├── .dockerignore
+├── .env.example              # Template variabel environment
+├── .gitignore
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## Cara Menjalankan Program
+
+### 1. Prasyarat
+- Docker Desktop / Docker Engine dengan Docker Compose v2.
+
+### 2. Siapkan file `.env`
+Salin template [.env.example](.env.example) menjadi `.env`, lalu sesuaikan kredensialnya:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Jika `.env` belum dibuat, `docker-compose.yml` menggunakan nilai fallback default (`admin` / `admin123` / `product_matcher_db`, pgAdmin `admin@example.com` / `admin123`).
+
+### 3. (Opsional) Reuse image Qdrant lokal
+Jika mesin Anda sudah memiliki image `qdrant/qdrant:latest` versi `v1.20.4`, beri tag lokal agar tidak perlu mengunduh ulang:
+
+```powershell
+docker tag qdrant/qdrant:latest qdrant/qdrant:v1.20.4
+```
+
+### 4. Jalankan layanan database & GUI *(siap pakai saat ini)*
+Karena `backend` dan `scraper` belum memiliki kode aplikasi, jalankan layanan infrastruktur terlebih dahulu:
+
+```powershell
+docker compose up -d postgres qdrant pgadmin
+```
+
+Cek status container dan healthcheck:
+
+```powershell
+docker compose ps
+```
+
+### 5. Akses GUI Database
+
+- **pgAdmin 4 (PostgreSQL GUI):** buka `http://localhost:5050`
+  - Login menggunakan `PGADMIN_DEFAULT_EMAIL` dan `PGADMIN_DEFAULT_PASSWORD` dari `.env` (fallback: `admin@example.com` / `admin123`).
+  - Daftarkan server PostgreSQL (*Register → Server*):
+    - **Host name/address:** `postgres`
+    - **Port:** `5432`
+    - **Maintenance database:** `product_matcher_db` (atau sesuai `POSTGRES_DB`)
+    - **Username:** `admin` (atau sesuai `POSTGRES_USER`)
+    - **Password:** `admin123` (atau sesuai `POSTGRES_PASSWORD`)
+- **Qdrant Dashboard (Vector DB GUI):** buka `http://localhost:6333/dashboard`
+
+### 6. Menjalankan seluruh stack *(setelah kode backend & scraper selesai dibuat)*
+
+```powershell
+docker compose up -d --build
+```
+
+- **Backend API / Swagger Docs:** `http://localhost:8000/docs`
+
+### Perintah Operasional Lainnya
+
+```powershell
+# Melihat log service tertentu
+docker compose logs -f postgres
+docker compose logs -f qdrant
+docker compose logs -f pgadmin
+
+# Validasi sintaks docker-compose.yml
+docker compose config --quiet
+
+# Menghentikan semua container (data tetap aman di named volumes)
+docker compose down
+
+# RESET total database (HATI-HATI: menghapus seluruh data volume & menjalankan ulang init.sql)
+docker compose down -v
+docker compose up -d postgres qdrant pgadmin
+```
+
+---
+
+## Ringkasan Skema Database (`db_init/init.sql`)
+
+- **`companies`** — data vendor/perusahaan (internal & eksternal).
+- **`categories`** — kategori hierarkis (`parent_id`) dengan `normalized_name`.
+- **`product_units`** — master satuan produk dengan `normalized_unit`.
+- **`products`** — katalog produk internal & eksternal:
+  - Constraint `CHECK (price >= 0)` dan `UNIQUE (source_type, external_product_id)`.
+  - Kolom tracking sinkronisasi Qdrant: `qdrant_point_id`, `embedding_status` (default `'pending'`), `embedded_at`.
+- **`product_images`** — URL gambar, path lokal, flag gambar utama, dan `image_hash` (untuk pencocokan/deduplikasi gambar).
+- **`product_matches`** — pasangan hasil pencocokan produk internal vs eksternal beserta `text_score`, `image_score`, `combined_score`, `match_method`, `status`, dan `notes` (`UNIQUE` pasangan + `CHECK` produk tidak boleh sama).
+- **Index & Trigger:** index pada foreign key serta kolom pencarian utama (`sku_or_part_number`, `brand`, `source_type`, `embedding_status`, `image_hash`, `normalized_name`, `status`), serta trigger `update_updated_at_column()` untuk `companies`, `products`, dan `product_matches`.
+
+> **Catatan:** `db_init/init.sql` hanya dieksekusi otomatis oleh PostgreSQL saat volume `pg_data` masih kosong (inisialisasi pertama kali).
+
+---
+
+## Riwayat Perubahan (Changelog)
+
+### 2026-12-22 — Dokumentasi
+- Menambahkan `README.md` berisi ringkasan arsitektur, skema database, panduan menjalankan program, dan riwayat perubahan.
+
+### Commit `8595e1d` (`update perbaikan`)
+- **`docker-compose.yml`:**
+  - Mem-pin image Qdrant dari `qdrant/qdrant:latest` ke `qdrant/qdrant:v1.20.4` sesuai versi image lokal.
+  - Menambahkan service **`pgadmin`** (`dpage/pgadmin4:latest`, port `5050:80`, named volume `pgadmin_data`, `depends_on: postgres service_healthy`).
+- **`backend/Dockerfile`:** mengubah `COPY /requirements.txt .` menjadi relatif `COPY requirements.txt .`.
+- **`scraper/Dockerfile`:** menghapus `gcc` (redundan dengan `build-essential`) dan menghapus `--extra-index-url` PyTorch yang sudah tidak dipakai scraper.
+- **`backend/requirements.txt`:** mengembalikan dependensi AI/vector search (`qdrant-client==1.7.3`, `sentence-transformers==2.3.1`, `torch==2.1.2`, `pillow==10.2.0`, `requests==2.31.0`, `numpy==1.26.3`, `ImageHash==4.3.1`) dengan format `--extra-index-url` terpisah di baris 1.
+- **`scraper/requirements.txt`:** menambahkan pin `numpy==1.26.3` agar selaras dengan backend dan menghindari instalasi `numpy 2.x`.
+- **`db_init/init.sql`:** menambahkan fungsi & trigger auto-update `updated_at`, constraint `CHECK (price >= 0)` dan `UNIQUE (source_type, external_product_id)`, kolom tracking sinkronisasi Qdrant, tabel `product_matches`, serta index pencarian/join.
+- **`.gitignore`:** diisi aturan ignore untuk `.env`, cache Python, `.venv/`, `data/`, log, `.scrapy/`, IDE, dan file OS.
+- **`.dockerignore`:** diisi aturan exclude build context Docker.
+- **`.env.example`:** diisi template variabel `POSTGRES_*`, `PGADMIN_DEFAULT_*`, `QDRANT_*`, dan `HF_HOME`.
+
+### Commit `29c61f6` (`update`)
+- **`docker-compose.yml`:** memperbaiki healthcheck `qdrant` menjadi `timeout 2 bash -c 'true >/dev/tcp/127.0.0.1/6333'` (karena `curl` tidak tersedia di image Qdrant dan `/dev/tcp` membutuhkan `bash`).
+- **`backend/requirements.txt`:** melengkapi baris `--extra-index-url https://download.pytorch.org/whl/cpu`.
+
+### Commit `08d8899` (`first commit`)
+- Inisialisasi struktur proyek (`backend/`, `scraper/`, `db_init/init.sql`, `docker-compose.yml`, dan file kosong `.gitignore`, `.dockerignore`, `.env.example`, `backend/main.py`).
+- Menghapus file `.env` dari tracking Git dan menggantinya dengan `.env.example`.
+
+---
+
+## Catatan Teknis & Langkah Berikutnya
+
+- **Kode aplikasi belum dibuat:** isi `backend/main.py` (minimal endpoint `/health` untuk cek koneksi PostgreSQL & Qdrant) dan proyek Scrapy (`scrapy.cfg` + spider `inaproc_spider`) di `scraper/`.
+- **Healthcheck `backend`:** tambahkan `healthcheck` di `docker-compose.yml` setelah endpoint `/health` tersedia.
+- **`.dockerignore` per build context:** karena `docker-compose.yml` memakai `context: ./backend` dan `context: ./scraper`, Docker hanya membaca `.dockerignore` di dalam masing-masing folder tersebut (bukan di root). Salin ke `backend/.dockerignore` dan `scraper/.dockerignore` jika ingin aktif saat build.
+- **Kompatibilitas Qdrant:** server `qdrant/qdrant:v1.20.4` terpaut cukup jauh dari `qdrant-client==1.7.3`; pantau kompatibilitas API saat mulai menguji koneksi dari backend/scraper.
+- **Pengujian build backend/scraper:** `docker compose build` untuk dependensi AI terbaru di `backend/requirements.txt` belum diuji ulang setelah perubahan terakhir.
+- **Volume data:** Compose menggunakan *named volumes* (`pg_data`, `qdrant_storage`, `model_cache`, `pgadmin_data`), sehingga folder lokal `./data/` saat ini tidak terpakai.
