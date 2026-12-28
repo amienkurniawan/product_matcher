@@ -1,0 +1,542 @@
+[
+  {
+    "produk_id": "0b6d9546-5dfe-4e3d-8d1a-46e50e9866b0",
+    "nama_produk": "MESIN PENCETAK PAVING BLOCK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "pencetak paving",
+      "konsep_fungsi": [
+        "pencetak_paving"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mencetak adonan/campuran menjadi paving block atau batako (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah",
+        "beton_paving"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "17d6efb1-8b1d-4458-8c3d-67bed07ae690",
+    "nama_produk": "CONVEYOR OUTPUT 1",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "conveyor",
+      "konsep_fungsi": [
+        "conveyor"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memindahkan material antar unit mesin secara kontinu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "1835810f-47fa-4313-83cd-2594b58c5134",
+    "nama_produk": "MESIN PEMOTONG PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "pemotong plastik",
+      "konsep_fungsi": [
+        "pemotong_plastik"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memotong material plastik atau botol sesuai ukuran proses lanjutan (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "1d258975-1a6c-40b1-b9a3-1065151309b4",
+    "nama_produk": "GENSET 20 KVA",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "genset",
+      "konsep_fungsi": [
+        "genset"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "membangkitkan tenaga listrik cadangan atau operasional (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": "20 kVA"
+    }
+  },
+  {
+    "produk_id": "4415bb5b-12e4-4fb0-a91c-b8d2110ed7c1",
+    "nama_produk": "MESIN PENANGKAP LOGAM",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "penangkap logam",
+      "konsep_fungsi": [
+        "penangkap_logam"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memisahkan atau mendeteksi kontaminan logam dari aliran material (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah",
+        "logam"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "77d13e23-3e3b-4645-bda1-66c6c3f25e27",
+    "nama_produk": "MESIN PENGERING 2",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "pengering industri",
+      "konsep_fungsi": [
+        "pengering_industri"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengeringkan atau mengurangi kadar air material industri (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "77dcc3cc-8044-4eb3-b8b4-64c0bab51050",
+    "nama_produk": "MESIN PENGADUK (MIXER)",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "mixer pengaduk",
+      "konsep_fungsi": [
+        "mixer_pengaduk"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengaduk atau mencampur material secara merata (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "7dda6c78-7e59-4837-8321-2ebdd09fd6d4",
+    "nama_produk": "CONVEYOR TRANSFER",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "conveyor",
+      "konsep_fungsi": [
+        "conveyor"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memindahkan material antar unit mesin secara kontinu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "828fa1c2-96ab-4c0a-8efb-ba14bc070093",
+    "nama_produk": "MESIN PIROLISIS REAKTOR",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "pirolisis",
+      "konsep_fungsi": [
+        "pirolisis"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengolah limbah plastik secara termal menjadi bahan bakar atau minyak (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "90882b02-6982-425a-9d3e-dc85f68559de",
+    "nama_produk": "MESIN KANTONG PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "mesin kantong plastik",
+      "konsep_fungsi": [
+        "mesin_kantong_plastik"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memproduksi atau mengolah kantong plastik (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "985cf06f-0890-4548-8a4e-309c0ac5c4b3",
+    "nama_produk": "MESIN PENCUCI PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "pencuci plastik",
+      "konsep_fungsi": [
+        "pencuci_plastik"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mencuci dan membersihkan cacahan plastik dari kotoran dan residu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "a3ab71d5-656c-4256-aee5-59962067a06a",
+    "nama_produk": "MESIN BIJI PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "peleleh ekstruder",
+      "konsep_fungsi": [
+        "peleleh_ekstruder"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "melelehkan dan mencetak plastik menjadi biji/pelet plastik (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "a7be6f03-b2ee-48ea-b8a7-00cdbb60e236",
+    "nama_produk": "CONVEYOR OUTPUT",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "conveyor",
+      "konsep_fungsi": [
+        "conveyor"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memindahkan material antar unit mesin secara kontinu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "aefbea5b-f282-4495-a53d-6d0558c96c20",
+    "nama_produk": "HOPPER",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "hopper",
+      "konsep_fungsi": [
+        "hopper"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "menampung dan mengalirkan umpan material masuk ke mesin (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "af0adc9f-39d5-4bae-b1be-7a10a61c704d",
+    "nama_produk": "MESIN PENDUKUNG PEMILAHAN",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "mesin pendukung pemilahan",
+      "konsep_fungsi": [],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mesin pendukung pemilahan (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "afad3f59-bc96-49f8-b0ec-52e917fe8a3d",
+    "nama_produk": "PANEL SYSTEM",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "panel kontrol",
+      "konsep_fungsi": [
+        "panel_kontrol"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengendalikan, mendistribusikan, dan mengamankan daya listrik mesin (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "b5630e43-6ca3-4167-9d6f-a7a9f9a23a86",
+    "nama_produk": "CONVEYOR OUTPUT 3",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "conveyor",
+      "konsep_fungsi": [
+        "conveyor"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memindahkan material antar unit mesin secara kontinu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "bac12c03-0305-4f1f-b471-1e30cb86f5c7",
+    "nama_produk": "PLATFORM & STAIRWAY",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "platform tangga",
+      "konsep_fungsi": [
+        "platform_tangga"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "struktur pijakan dan tangga akses operasional mesin industri (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "c9d3403d-a0b9-485e-ab19-d9a7d3f8e225",
+    "nama_produk": "MESIN PENGHANCUR PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "penghancur plastik",
+      "konsep_fungsi": [
+        "penghancur_plastik"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mencacah atau menghancurkan limbah plastik atau botol menjadi serpihan kecil (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "e78ab87d-d699-4022-aa6d-db2cfa7abd16",
+    "nama_produk": "MESIN AYAKAN BULAT",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "ayakan pemilah",
+      "konsep_fungsi": [
+        "ayakan_pemilah"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengayak dan memilah material berdasarkan ukuran (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "e7e8193b-0f5d-41da-8103-e916f2bdd06f",
+    "nama_produk": "MESIN PENCACAH BOTOL",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "penghancur plastik",
+      "konsep_fungsi": [
+        "penghancur_plastik"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mencacah atau menghancurkan limbah plastik atau botol menjadi serpihan kecil (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "e9be2707-2ca8-4a2a-915c-8b4a0d7b9d17",
+    "nama_produk": "MESIN INCINERATOR & PENCUCIAN ASAP",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "incinerator",
+      "konsep_fungsi": [
+        "incinerator"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "membakar limbah/sampah secara terkendali dilengkapi pencucian asap (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "eb280014-a872-4c72-9b59-45d46488d598",
+    "nama_produk": "MESIN PELELEH PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "peleleh ekstruder",
+      "konsep_fungsi": [
+        "peleleh_ekstruder"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "melelehkan dan mencetak plastik menjadi biji/pelet plastik (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "efb9be72-ef5c-499a-b201-af3204d382eb",
+    "nama_produk": "MESIN EXTRUDER - BIJI PLASTIK",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "peleleh ekstruder",
+      "konsep_fungsi": [
+        "peleleh_ekstruder"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "melelehkan dan mencetak plastik menjadi biji/pelet plastik (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "plastik",
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "f3be0055-b32f-4939-9a11-b6172b63a94c",
+    "nama_produk": "CONVEYOR OUTPUT 2",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "conveyor",
+      "konsep_fungsi": [
+        "conveyor"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memindahkan material antar unit mesin secara kontinu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "f59e148e-15a8-4b13-932c-17b24fa999c5",
+    "nama_produk": "CONVEYOR TRANSFER (SCRAPPER)",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "conveyor",
+      "konsep_fungsi": [
+        "conveyor"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "memindahkan material antar unit mesin secara kontinu (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "fba264d3-22ad-4410-b1a6-099a3597aa27",
+    "nama_produk": "MESIN PENGERING 1",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "pengering industri",
+      "konsep_fungsi": [
+        "pengering_industri"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengeringkan atau mengurangi kadar air material industri (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  },
+  {
+    "produk_id": "ff0c9e44-c87e-492f-88d8-f9d8d6768914",
+    "nama_produk": "PANEL MESIN",
+    "functional_profile": {
+      "jenis_transaksi": "BARANG",
+      "objek_utama": "panel kontrol",
+      "konsep_fungsi": [
+        "panel_kontrol"
+      ],
+      "domain_industri": "pengolahan sampah / daur ulang plastik",
+      "fungsi_utama": "mengendalikan, mendistribusikan, dan mengamankan daya listrik mesin (pengolahan sampah / daur ulang plastik)",
+      "material_input": [
+        "sampah"
+      ],
+      "skala": "industri",
+      "kapasitas": null,
+      "daya": null
+    }
+  }
+]

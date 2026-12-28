@@ -131,7 +131,7 @@ CONCEPT_PATTERNS = {
     ],
     "ayakan_pemilah": [
         r"\bayakan\b", r"\btrommel\b", r"\bscreen\s+(?:rotary|vibrating|bulat)\b",
-        r"\bpemilah\b", r"\bsorting\b", r"\bpengayak\b", r"\bvibrating\s+screen\b",
+        r"\bpemilah(?:an)?\b", r"\bsorting\b", r"\bpengayak\b", r"\bvibrating\s+screen\b",
         r"\bgibrik\b",
     ],
     "penangkap_logam": [

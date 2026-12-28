@@ -34,6 +34,22 @@ Product_matcher/
 │   └── requirements.txt      # Scrapy + SQLAlchemy + Qdrant client
 ├── db_init/
 │   └── init.sql              # Skema awal PostgreSQL, index, & trigger
+├── docs/                     # Dokumentasi arsitektur AI 5 tahap
+│   ├── 00_arsitektur_overview.md
+│   ├── 01_deduplikasi_dan_preprocessing.md
+│   ├── 02_functional_profiling_llm.md
+│   ├── 03_hybrid_retrieval_qdrant.md
+│   ├── 04_filter_dan_reranking.md
+│   └── 05_llm_judge_dan_evaluasi.md
+├── mvp/                      # Prototipe pipeline MVP (pure Python/NumPy/Pandas)
+│   ├── config.py
+│   ├── preprocess.py
+│   ├── profiler.py
+│   ├── matcher.py
+│   ├── run_mvp.py
+│   ├── README.md
+│   └── output/               # Hasil run MVP (Excel review, CSV, JSON, laporan MD)
+├── Sampel data/v6/           # Data sampel Excel Inaproc
 ├── data/                     # Folder lokal (belum di-bind; Compose pakai named volumes)
 ├── .dockerignore
 ├── .env.example              # Template variabel environment
@@ -98,6 +114,16 @@ docker compose up -d --build
 
 - **Backend API / Swagger Docs:** `http://localhost:8000/docs`
 
+### Menjalankan Prototipe AI MVP (`Sampel data/v6`)
+
+Dokumentasi arsitektur 5 tahap lengkap tersedia di [docs/00_arsitektur_overview.md](docs/00_arsitektur_overview.md). Untuk menjalankan MVP lokal tanpa GPU / API:
+
+```powershell
+python -m mvp.run_mvp
+```
+
+Output review disimpan di `mvp/output/mvp_matches_top10.xlsx` dan `mvp/output/mvp_report.md` (rincian di [mvp/README.md](mvp/README.md)).
+
 ### Perintah Operasional Lainnya
 
 ```powershell
@@ -136,6 +162,18 @@ docker compose up -d postgres qdrant pgadmin
 ---
 
 ## Riwayat Perubahan (Changelog)
+
+### 2026-12-28 — Dokumentasi Arsitektur AI 5 Tahap & MVP Pipeline
+- Menambahkan dokumentasi lengkap per tahap di [`docs/`](docs/00_arsitektur_overview.md):
+  - `00_arsitektur_overview.md` — diagnosis data sampel, diagram pipeline Mermaid, perbandingan MVP vs produksi.
+  - `01_deduplikasi_dan_preprocessing.md` — deduplikasi snapshot, pembersihan boilerplate, regex spesifikasi.
+  - `02_functional_profiling_llm.md` — skema JSON `functional_profile`, pengayaan konteks `nama_paket`, prompt LLM.
+  - `03_hybrid_retrieval_qdrant.md` — named vectors Qdrant, rekomendasi model multilingual, RRF, dan baseline MVP.
+  - `04_filter_dan_reranking.md` — hard filter `jenis_transaksi`, penalti skala, `price_flag`, cross-encoder reranker.
+  - `05_llm_judge_dan_evaluasi.md` — grading kecocokan, LLM Judge, golden test set, metrik `Precision@K`/`MRR`/`NDCG`, feedback loop.
+- Menambahkan implementasi prototipe MVP di [`mvp/`](mvp/README.md) (`config.py`, `preprocess.py`, `profiler.py`, `matcher.py`, `run_mvp.py`) yang telah diuji pada `Sampel data/v6/`:
+  - Deduplikasi kandidat: **36.959 baris → 18.051 produk unik (-51,2%)**.
+  - Klasifikasi `jenis_transaksi` & `skala`, penyaringan noise (`JASA_*`, `SEWA`, konflik domain), dan laporan Top-10 ke `mvp/output/mvp_matches_top10.xlsx`.
 
 ### 2026-12-22 — Dokumentasi
 - Menambahkan `README.md` berisi ringkasan arsitektur, skema database, panduan menjalankan program, dan riwayat perubahan.

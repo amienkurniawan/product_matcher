@@ -85,7 +85,7 @@ def build_report_markdown(
             continue
         lines.append(f"### {name}")
         lines.append("")
-        lines.append("| Rank | Nama Kandidat | Grade | Skor | Hargaflag | Alasan |")
+        lines.append("| Rank | Nama Kandidat | Grade | Skor | Price Flag | Alasan |")
         lines.append("| :---: | :--- | :--- | :---: | :--- | :--- |")
         for _, r in sub.iterrows():
             lines.append(
