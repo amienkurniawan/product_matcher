@@ -276,10 +276,12 @@
     "nama_produk": "MESIN PENDUKUNG PEMILAHAN",
     "functional_profile": {
       "jenis_transaksi": "BARANG",
-      "objek_utama": "mesin pendukung pemilahan",
-      "konsep_fungsi": [],
+      "objek_utama": "ayakan pemilah",
+      "konsep_fungsi": [
+        "ayakan_pemilah"
+      ],
       "domain_industri": "pengolahan sampah / daur ulang plastik",
-      "fungsi_utama": "mesin pendukung pemilahan (pengolahan sampah / daur ulang plastik)",
+      "fungsi_utama": "mengayak dan memilah material berdasarkan ukuran (pengolahan sampah / daur ulang plastik)",
       "material_input": [
         "sampah"
       ],
