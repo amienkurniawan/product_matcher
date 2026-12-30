@@ -24,13 +24,8 @@ def safe_str(value: Any) -> str:
     return "" if text.lower() in {"nan", "none", "null", "-"} else text
 
 
-def safe_float(value: Any) -> float | None:
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return None
-    if isinstance(value, (int, float)):
-        val = float(value)
-        return val if val > 0 else None
-    text = re.sub(r"[^\d.,]", "", str(value))
+def _parse_single_number(raw: str) -> float | None:
+    text = re.sub(r"[^\d.,]", "", raw)
     if not text:
         return None
     if "," in text and "." in text:
@@ -44,6 +39,27 @@ def safe_float(value: Any) -> float | None:
         return val if val > 0 else None
     except ValueError:
         return None
+
+
+def safe_float(value: Any) -> float | None:
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return None
+    if isinstance(value, (int, float)):
+        val = float(value)
+        return val if val > 0 else None
+    s = str(value).strip()
+    # Tangani format harga per wilayah Inaproc ("Nama Provinsi: ... Harga: 1665000")
+    region_prices = re.findall(r"harga\s*:\s*([\d.,]+)", s, re.I)
+    if region_prices:
+        vals = [v for mp in region_prices if (v := _parse_single_number(mp)) is not None]
+        if vals:
+            vals.sort()
+            return vals[len(vals) // 2]
+    # Jika string masih memuat banyak baris teks tak terstruktur, jangan gabung semua digitnya
+    if "\n" in s:
+        m_first = re.search(r"[\d.,]{3,}", s)
+        return _parse_single_number(m_first.group(0)) if m_first else None
+    return _parse_single_number(s)
 
 
 def parse_timestamp(value: Any) -> pd.Timestamp:

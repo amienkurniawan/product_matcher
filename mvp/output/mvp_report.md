@@ -1,6 +1,6 @@
 # Laporan Hasil MVP Product Matcher (`Sampel data/v6`)
 
-- **Waktu eksekusi:** `76.72` detik
+- **Waktu eksekusi:** `77.10` detik
 - **Query (`data_yang_dicari.xlsx`):** 29 baris → **28 produk unik** (duplikat dihapus: 1)
 - **Kandidat (`data_yang_didapat.xlsx`):** 36959 baris → **18051 produk unik** (duplikat dihapus: 18908, hemat **51.2%**)
 
@@ -20,8 +20,8 @@
 
 ## Distribusi `skala` Kandidat Unik (Tahap 2)
 
-- `industri`: 9583
-- `tidak_diketahui`: 7171
+- `industri`: 9539
+- `tidak_diketahui`: 7215
 - `rumah_tangga`: 1136
 - `komersial`: 161
 

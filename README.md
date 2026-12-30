@@ -12,7 +12,7 @@ Seluruh service berjalan di jaringan Docker bridge `pm_network` ([docker-compose
 
 | Service | Container | Image / Build | Port Host | Fungsi |
 | :--- | :--- | :--- | :--- | :--- |
-| `postgres` | `pm_postgres` | `postgres:15-alpine` | `5432` | Relational DB, inisialisasi otomatis dari `db_init/init.sql` |
+| `postgres` | `pm_postgres` | `postgres:15-alpine` | `5433` (host) / `5432` (internal) | Relational DB, inisialisasi otomatis dari `db_init/init.sql` |
 | `qdrant` | `pm_qdrant` | `qdrant/qdrant:v1.20.4` | `6333`, `6334` | Vector DB (REST & gRPC) + Dashboard bawaan |
 | `pgadmin` | `pm_pgadmin` | `dpage/pgadmin4:latest` | `5050` | GUI web untuk melihat & mengelola PostgreSQL |
 | `backend` | `pm_backend` | `./backend` (`python:3.10-slim`) | `8000` | REST API FastAPI + cache model HuggingFace (`/models_cache`) |
@@ -124,6 +124,12 @@ python -m mvp.run_mvp
 
 Output review disimpan di `mvp/output/mvp_matches_top10.xlsx` dan `mvp/output/mvp_report.md` (rincian di [mvp/README.md](mvp/README.md)).
 
+Untuk memuat hasil bersih MVP ke PostgreSQL (`pm_postgres` di port host `POSTGRES_HOST_PORT`, default `5433`):
+
+```powershell
+python -m mvp.load_to_postgres
+```
+
 ### Perintah Operasional Lainnya
 
 ```powershell
@@ -162,6 +168,12 @@ docker compose up -d postgres qdrant pgadmin
 ---
 
 ## Riwayat Perubahan (Changelog)
+
+### 2026-12-30 — Pemuatan Data Bersih MVP ke PostgreSQL & Perbaikan Parser Harga
+- **`docker-compose.yml` & `.env.example`:** mengubah mapping port host `pm_postgres` menjadi `${POSTGRES_HOST_PORT:-5433}:5432` untuk menghindari bentrok port `5432` dengan container PostgreSQL lain (`ekatalog_db`); koneksi internal antar container (`pm_pgadmin`, `pm_backend`, `pm_scraper`) tetap `postgres:5432`.
+- **`db_init/init.sql`:** memperluas skema secara *idempotent* (aman untuk init baru maupun migrasi volume existing): menambah kolom `clean_description`, `jenis_transaksi`, `skala`, `konsep_fungsi TEXT[]`, `functional_profile JSONB`, `metadata_extra JSONB`, constraint `CHECK`/`UNIQUE`, index GIN, serta kolom skor & alasan (`rank_position`, `function_score`, `spec_score`, `bm25_score`, `penalty`, `price_ratio`, `price_flag`, `match_grade`, `match_reason`) di `product_matches`.
+- **`mvp/preprocess.py`:** memperbaiki `safe_float()` untuk mengekstrak **median harga per wilayah** pada format multi-provinsi Inaproc (`"Nama Provinsi: ... Harga: ..."`), yang sebelumnya tergabung menjadi angka overflow (`> 10^13`) pada 632 produk.
+- **`mvp/load_to_postgres.py`:** menambahkan loader idempotent (`ON CONFLICT DO UPDATE`) untuk memuat `companies` (6.177), `product_units` (31), `categories` (464), `products` (28 `internal_query` + 18.051 `external_inaproc`), dan `product_matches` (280) ke `pm_postgres`.
 
 ### 2026-12-28 — Dokumentasi Arsitektur AI 5 Tahap & MVP Pipeline
 - Menambahkan dokumentasi lengkap per tahap di [`docs/`](docs/00_arsitektur_overview.md):
