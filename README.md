@@ -2,7 +2,7 @@
 
 Sistem pencocokan produk (*product matching*) berbasis teks/vektor dan gambar untuk membandingkan produk internal dengan katalog eksternal (misalnya **Inaproc**).
 
-> **Status Proyek:** Tahap *infrastructure scaffolding*. Layanan database (**PostgreSQL**, **Qdrant**), GUI (**pgAdmin 4**), skema database, dan konfigurasi Docker sudah siap. Kode aplikasi (`backend/main.py`, `backend/app/`, dan proyek Scrapy `inaproc_spider` di `scraper/`) masih belum diimplementasikan.
+> **Status Proyek:** Infrastruktur **PostgreSQL (`pm_postgres`)**, **Qdrant (`pm_qdrant`)**, **pgAdmin 4 (`pm_pgadmin`)**, dan **FastAPI Backend (`pm_backend`)** sudah berjalan dan *healthy* dengan **18.079 produk** ter-index (hybrid multilingual + BM25). Proyek Scrapy (`inaproc_spider`) dan tahap Reranker / LLM Judge menjadi langkah berikutnya.
 
 ---
 
@@ -25,10 +25,20 @@ Seluruh service berjalan di jaringan Docker bridge `pm_network` ([docker-compose
 ```text
 Product_matcher/
 ├── backend/
-│   ├── app/                  # Modul aplikasi FastAPI (belum diisi)
+│   ├── app/
+│   │   ├── config.py         # Konfigurasi env (pydantic-settings)
+│   │   ├── db.py             # SQLAlchemy engine & session
+│   │   ├── schemas.py        # Schema Pydantic v2
+│   │   ├── services/
+│   │   │   └── qdrant_service.py  # Hybrid search Qdrant (dense + BM25 RRF)
+│   │   └── routers/
+│   │       ├── health.py     # GET /health
+│   │       ├── search.py     # POST /search
+│   │       ├── products.py   # GET /products, GET /products/{id}
+│   │       └── matches.py    # GET /matches, PATCH /matches/{id}, GET /stats
 │   ├── Dockerfile
-│   ├── main.py               # Entrypoint FastAPI (saat ini masih kosong)
-│   └── requirements.txt      # FastAPI + SQLAlchemy + dependensi AI/Qdrant
+│   ├── main.py               # Entrypoint FastAPI + CORS
+│   └── requirements.txt      # FastAPI + SQLAlchemy + qdrant-client + fastembed (ONNX)
 ├── scraper/
 │   ├── Dockerfile
 │   └── requirements.txt      # Scrapy + SQLAlchemy + Qdrant client
@@ -109,13 +119,37 @@ docker compose ps
     - **Password:** `admin123` (atau sesuai `POSTGRES_PASSWORD`)
 - **Qdrant Dashboard (Vector DB GUI):** buka `http://localhost:6333/dashboard`
 
-### 6. Menjalankan seluruh stack *(setelah kode backend & scraper selesai dibuat)*
+### 6. Menjalankan Backend API (`pm_backend`)
 
 ```powershell
-docker compose up -d --build
+docker compose up -d --build backend
 ```
 
-- **Backend API / Swagger Docs:** `http://localhost:8000/docs`
+- **Swagger Docs Interaktif:** `http://localhost:8000/docs`
+- **Daftar Endpoint Utama:**
+
+| Method | Endpoint | Fungsi |
+| :---: | :--- | :--- |
+| `GET` | `/health` | Cek koneksi PostgreSQL & Qdrant (`points_count`) |
+| `GET` | `/stats` | Ringkasan jumlah produk, embedding, perusahaan, kategori, dan status/grade match |
+| `POST` | `/search` | Pencarian semantik hybrid *open-domain* (Qdrant RRF + enrichment Postgres + `dedupe_by_name` + `price_flag`) |
+| `GET` | `/products` | Daftar produk (filter `q`, `source_type`, `jenis_transaksi`, `skala`, `embedding_status`) |
+| `GET` | `/products/{id}` | Detail lengkap produk termasuk `functional_profile` & `metadata_extra` |
+| `GET` | `/matches` | Daftar hasil matching (`internal_product_id`, `status`, `match_grade`, `price_flag`, `min_score`) |
+| `PATCH` | `/matches/{id}` | Review manual hasil matching (`approved` / `rejected` / `needs_review`, koreksi grade & `notes`) |
+
+Contoh request `POST /search` (PowerShell):
+
+```powershell
+$body = @{
+  query = "mesin pencacah limbah plastik"
+  top_k = 5
+  jenis_transaksi = "BARANG"
+  query_price = 100000000
+  dedupe_by_name = $true
+} | ConvertTo-Json
+Invoke-RestMethod -Uri "http://localhost:8000/search" -Method Post -ContentType "application/json" -Body $body
+```
 
 ### Menjalankan Prototipe AI MVP (`Sampel data/v6`)
 
@@ -184,6 +218,12 @@ docker compose up -d postgres qdrant pgadmin
 ---
 
 ## Riwayat Perubahan (Changelog)
+
+### 2026-12-30 — Implementasi Backend FastAPI (`pm_backend`)
+- **`backend/requirements.txt`:** memperbarui dependensi ke stack ringan & selaras dengan Qdrant `v1.20.4` (`fastapi>=0.115.0`, `qdrant-client>=1.16.0`, `fastembed>=0.7.0`, tanpa PyTorch berat).
+- **`docker-compose.yml`:** menambahkan bind mount `./data/model_cache:/models_cache` agar container me-reuse cache model lokal tanpa download ulang, env `QDRANT_COLLECTION`/`EMBEDDING_MODEL_NAME`/`SPARSE_MODEL_NAME`/`FASTEMBED_CACHE_PATH`, dan `healthcheck` `/health`.
+- **`backend/main.py` & `backend/app/`:** mengimplementasikan API modular (`health`, `search`, `products`, `matches`, `stats`) beserta `dedupe_by_name` dan perhitungan `price_flag` otomatis pada `POST /search`.
+- **Verifikasi:** `pm_backend` berhasil di-build, berstatus **`healthy`**, dan seluruh endpoint (`/health`, `/stats`, `/products`, `/matches`, `PATCH /matches/{id}`, `POST /search`) teruji normal.
 
 ### 2026-12-30 — Indexing Hybrid Multilingual ke Qdrant (`pm_qdrant`)
 - Memasang **`qdrant-client==1.21.0`** (selaras dengan server Qdrant `1.20.4`) dan **`fastembed==0.10.0`** (ONNX CPU quantized, ringan tanpa PyTorch).

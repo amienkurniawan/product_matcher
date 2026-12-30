@@ -55,10 +55,20 @@ services:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-admin123}@postgres:5432/${POSTGRES_DB:-product_matcher_db}
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
-      - HF_HOME=/models_cache # Cache HuggingFace agar tidak download ulang saat container restart
+      - QDRANT_COLLECTION=${QDRANT_COLLECTION:-products_multilingual}
+      - EMBEDDING_MODEL_NAME=${EMBEDDING_MODEL_NAME:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      - SPARSE_MODEL_NAME=${SPARSE_MODEL_NAME:-Qdrant/bm25}
+      - HF_HOME=/models_cache
+      - FASTEMBED_CACHE_PATH=/models_cache
     volumes:
       - ./backend:/app
-      - model_cache:/models_cache
+      - ./data/model_cache:/models_cache
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
     depends_on:
       postgres:
         condition: service_healthy
