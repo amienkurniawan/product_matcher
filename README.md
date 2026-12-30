@@ -47,6 +47,9 @@ Product_matcher/
 │   ├── profiler.py
 │   ├── matcher.py
 │   ├── run_mvp.py
+│   ├── load_to_postgres.py   # Loader idempotent hasil bersih MVP -> PostgreSQL
+│   ├── qdrant_index.py       # Embedder multilingual + BM25 -> Qdrant (incremental)
+│   ├── qdrant_search.py      # CLI hybrid semantic search (RRF) di Qdrant
 │   ├── README.md
 │   └── output/               # Hasil run MVP (Excel review, CSV, JSON, laporan MD)
 ├── Sampel data/v6/           # Data sampel Excel Inaproc
@@ -130,6 +133,19 @@ Untuk memuat hasil bersih MVP ke PostgreSQL (`pm_postgres` di port host `POSTGRE
 python -m mvp.load_to_postgres
 ```
 
+Untuk meng-index seluruh produk dari PostgreSQL ke Qdrant (`products_multilingual`, hybrid `dense` multilingual + `bm25` sparse, mode *incremental*):
+
+```powershell
+python -m mvp.qdrant_index --batch-size 64 --threads 4
+```
+
+Untuk menguji pencarian semantik hybrid bebas (Indonesia/Inggris, *open-domain*):
+
+```powershell
+python -m mvp.qdrant_search "mesin pencacah limbah plastik" --jenis BARANG --top-k 5
+python -m mvp.qdrant_search "electrical control panel for waste recycling" --jenis BARANG --top-k 5
+```
+
 ### Perintah Operasional Lainnya
 
 ```powershell
@@ -168,6 +184,12 @@ docker compose up -d postgres qdrant pgadmin
 ---
 
 ## Riwayat Perubahan (Changelog)
+
+### 2026-12-30 — Indexing Hybrid Multilingual ke Qdrant (`pm_qdrant`)
+- Memasang **`qdrant-client==1.21.0`** (selaras dengan server Qdrant `1.20.4`) dan **`fastembed==0.10.0`** (ONNX CPU quantized, ringan tanpa PyTorch).
+- **`mvp/qdrant_index.py`:** membuat collection **`products_multilingual`** (`dense` 384-dim cosine menggunakan `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` + sparse **`Qdrant/bm25`**), payload index (`source_type`, `jenis_transaksi`, `skala`, `konsep_fungsi`), cache model di `data/model_cache/`, length-sorted batching, dan sinkronisasi status kembali ke PostgreSQL (`embedding_status='done'`, `qdrant_point_id`, `embedded_at`).
+- **`mvp/qdrant_search.py`:** menambahkan CLI pencarian semantik hybrid **RRF** (*Reciprocal Rank Fusion*) lintas bahasa (Indonesia/Inggris) dengan filter metadata `source_type` dan `jenis_transaksi`.
+- **Hasil indexing penuh:** **`18.079 / 18.079`** produk (`28 internal_query` + `18.051 external_inaproc`) berhasil masuk ke Qdrant (`1600.6` detik di CPU `i7-7700HQ`, 0 error).
 
 ### 2026-12-30 — Pemuatan Data Bersih MVP ke PostgreSQL & Perbaikan Parser Harga
 - **`docker-compose.yml` & `.env.example`:** mengubah mapping port host `pm_postgres` menjadi `${POSTGRES_HOST_PORT:-5433}:5432` untuk menghindari bentrok port `5432` dengan container PostgreSQL lain (`ekatalog_db`); koneksi internal antar container (`pm_pgadmin`, `pm_backend`, `pm_scraper`) tetap `postgres:5432`.
